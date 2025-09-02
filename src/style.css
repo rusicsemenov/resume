@@ -1,0 +1,322 @@
+:root {
+    font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
+
+    color-scheme: light dark;
+    color: rgba(255, 255, 255, 0.87);
+    background-color: #242424;
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    --white: #ededed;
+    --grey: #2d2d2d;
+    --lightGrey: #adadad;
+    --darkGrey: #171717;
+    --linkColor: cornflowerblue;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(45deg, var(--grey), var(--darkGrey));
+    min-height: 100vh;
+    line-height: 1.1;
+    font-family: 'Roboto', sans-serif;
+}
+
+a {
+    text-decoration: unset;
+    color: var(--linkColor);
+    transition: color 200ms;
+}
+
+a i {
+    color: var(--grey);
+    transition:
+        color 200ms,
+        transform 200ms;
+}
+
+a:hover {
+    color: blue;
+}
+
+a:hover i {
+    color: inherit;
+    transform: scale(1.2);
+}
+
+.text--small {
+    font-size: 0.7em;
+}
+
+i[class^='fa-'] {
+    margin-right: 0.5em;
+}
+
+.resume--link {
+    background: var(--linkColor);
+    color: var(--white);
+    position: absolute;
+    right: -30px;
+    top: 10px;
+    padding: 10px;
+    box-shadow:
+        2px 2px 5px rgba(0, 0, 0, 0.7),
+        5px 5px 5px rgba(0, 0, 0, 0.2);
+    border-radius: 4px 0 0 4px;
+    cursor: pointer;
+}
+
+.resume--link:hover {
+    color: unset;
+}
+
+.resume--link::before {
+    z-index: -1;
+    content: '';
+    width: 50px;
+    height: 30px;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    background: var(--linkColor);
+    transform: rotate(-25deg);
+    transform-origin: right bottom;
+}
+
+.content {
+    min-height: 100vh;
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+    box-shadow:
+        0 0 0 1px var(--grey),
+        0 0 60px var(--lightGrey);
+    background: var(--white);
+    color: var(--darkGrey);
+    z-index: 0;
+}
+
+.content .info {
+    min-height: 600px;
+    position: relative;
+    background: var(--grey);
+    color: var(--white);
+}
+
+.content .info .name {
+    font-family: 'Archivo Black', sans-serif;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 5rem;
+    line-height: 1;
+    position: absolute;
+    left: 100px;
+    bottom: 50px;
+}
+
+.content .info .name--first {
+    font-size: 2rem;
+}
+
+.content .info .name--job {
+    font-size: 1rem;
+}
+
+.content .info .description {
+    position: absolute;
+    top: 50px;
+    font-size: 1rem;
+    line-height: 1.5em;
+    width: 50%;
+    left: calc(300px + 4rem);
+    color: var(--lightGrey);
+}
+
+.content .info img {
+    opacity: 0;
+    top: 100px;
+    position: absolute;
+    left: calc(300px + 4rem);
+    width: 500px;
+    z-index: 2;
+    box-shadow:
+        5px 5px 10px rgba(0, 0, 0, 0.5),
+        0 0 0 1px var(--lightGrey);
+    transition: all 200ms;
+}
+
+.content .addition {
+    position: relative;
+    line-height: 1.4;
+    padding: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    background-color: var(--white);
+}
+
+.content .addition > * {
+    padding: 1rem;
+    flex: 0 0 300px;
+}
+
+.content .addition .contacts h2 {
+    margin-top: 2rem;
+}
+
+.content .addition .contacts h2:first-child {
+    margin-top: 0;
+}
+
+.content .addition h2 {
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.content .addition h3 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    font-weight: normal;
+    color: var(--grey);
+}
+
+.content .addition .job {
+    font-size: 0.9em;
+    padding: 1rem;
+    border-bottom: 1px solid var(--lightGrey);
+}
+
+.content .addition .job p {
+    margin-top: 1rem;
+}
+
+.content .addition .job .dates {
+    margin-bottom: 1rem;
+}
+
+.content .addition .job:last-child {
+    border-bottom: unset;
+}
+
+.content .addition .job ul,
+.content .addition .job ol {
+    padding-left: 1rem;
+}
+
+.content .addition--experience {
+    flex-grow: 1;
+    padding-top: 100px;
+}
+
+@media only screen and (max-width: 1050px) {
+    .resume--link {
+        right: 0;
+    }
+}
+
+@media only screen and (max-width: 900px) {
+    .content .info {
+        min-height: 550px;
+    }
+
+    .content .info img,
+    .content .info .description {
+        left: 40%;
+        width: 300px;
+    }
+
+    .content .info img {
+        margin-bottom: 1rem;
+    }
+
+    .content .addition--experience {
+        padding-top: 1rem;
+    }
+}
+
+@media only screen and (max-width: 700px) {
+    .content .info {
+        height: unset;
+        min-height: unset;
+        padding-bottom: 1rem;
+    }
+
+    .content .info .name {
+        writing-mode: unset;
+        position: unset;
+        transform: unset;
+        padding: 2rem;
+        font-size: 3rem;
+    }
+
+    .content .info img,
+    .content .info .description {
+        display: block;
+        position: relative;
+        left: unset;
+        width: 80%;
+        margin: 1rem auto;
+        top: unset;
+    }
+
+    .content .addition > * {
+        padding: 0;
+        flex: unset;
+    }
+
+    .content .addition .contacts {
+        column-count: 2;
+    }
+}
+
+@media only screen and (max-width: 450px) {
+    .content .addition h2,
+    .content .addition h3 {
+        text-align: center;
+    }
+
+    .content .addition .contacts {
+        column-count: 1;
+    }
+}
+
+@media only screen and (max-width: 360px) {
+    .content .info .name {
+        padding: 1rem;
+        font-size: 2rem;
+    }
+
+    .content .info .name--first {
+        font-size: 1rem;
+    }
+
+    .content .info .name--job {
+        font-size: 1rem;
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    :root {
+        color: #213547;
+        background-color: #ffffff;
+    }
+
+    a:hover {
+        color: #747bff;
+    }
+
+    button {
+        background-color: #f9f9f9;
+    }
+}
